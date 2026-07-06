@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.npm_cache/
+scratch/
+*.zip
+*.log
+.DS_Store
+.env*

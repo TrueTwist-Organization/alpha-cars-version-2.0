@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AERODYNAMICS EXPLAINED | ALPHA</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .blog-post-header {
+            padding: 150px 5vw 50px 5vw;
+            text-align: center;
+        }
+        .blog-post-title {
+            font-family: var(--heading-font);
+            font-size: clamp(32px, 5vw, 56px);
+            margin-bottom: 20px;
+        }
+        .blog-post-date {
+            color: var(--accent-color);
+            letter-spacing: 4px;
+            font-size: 14px;
+        }
+        .blog-post-image {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+            margin-bottom: 50px;
+        }
+        .blog-post-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 5vw 100px 5vw;
+        }
+        .blog-post-content p {
+            font-family: var(--body-font);
+            font-size: 18px;
+            line-height: 2;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body style="background-color: var(--bg-color); color: #fff;">
+    
+    <!-- HEADER -->
+    <header class="bugatti-header">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <h1>ALPHA</h1>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" style="color: #fff; text-decoration: none; letter-spacing: 2px; font-size: 12px;">BACK TO HOME</a>
+        </div>
+    </header>
+
+    <div class="blog-post-header">
+        <span class="blog-post-date">JUNE 15, 2026</span>
+        <h1 class="blog-post-title">AERODYNAMICS EXPLAINED</h1>
+    </div>
+
+    <img src="img/blog2.png" class="blog-post-image" alt="Aerodynamics">
+
+    <div class="blog-post-content">
+        <p>At speeds exceeding 400 km/h, air is no longer a gentle breeze; it becomes a physical wall. The Alpha Supercar's aerodynamic design is not merely for aesthetics—it is a critical requirement for survival and stability at terminal velocities.</p>
+        <p>The iconic C-line that sweeps across the side profile isn't just a nod to our heritage; it's a massive intake that funnels cold air directly into the quad-turbo W16 engine. Meanwhile, the active rear wing dynamically adjusts its angle in milliseconds, acting as an airbrake during heavy deceleration and increasing downforce during high-speed cornering.</p>
+        <p>Underneath, a completely flat underbody works in tandem with an aggressive rear diffuser to create a vacuum effect, sucking the car to the road. This intricate dance with the wind ensures that the driver always remains in total control, experiencing the thrill of flight while firmly planted on the ground.</p>
+        <a href="index.html" class="back-link">← RETURN TO HOME</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bugatti-footer" style="position: relative; z-index: 10;">
+        <div class="footer-logo">ALPHA</div>
+        <div class="footer-legal">
+            &copy; 2026 ALPHA AUTOMOBILES. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+</body>
+</html>
