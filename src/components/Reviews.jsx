@@ -53,7 +53,8 @@ export default function Reviews() {
 
   return (
     <>
-      <section className="review-section">
+      <section className="review-section" style={{ position: 'relative' }}>
+        <div className="grid-bg-dark"></div>
         <div className="section-label">CLIENT REVIEWS</div>
         <div className="review-container fade-up-text" id="review-wrapper" style={{ transition: 'opacity 0.5s ease', opacity: fade ? 1 : 0 }}>
           <div className="quote-icon">"</div>

@@ -7,14 +7,17 @@ import Lenis from '@studio-freight/lenis';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import NavOverlay from './components/NavOverlay';
+import Intro from './components/Intro';
+import ScrollRoad from './components/ScrollRoad';
 import Hero from './components/Hero';
 import Statement from './components/Statement';
-
 import Journey from './components/Journey';
 import Parts from './components/Parts';
 import Specifications from './components/Specifications';
 import Reviews from './components/Reviews';
+import PointillismPortrait from './components/PointillismPortrait';
 import BlogSection from './components/BlogSection';
+import CarShowcase from './components/CarShowcase';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import LegalPage from './components/LegalPage';
@@ -25,10 +28,11 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 function App() {
   const [navOpen, setNavOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [route, setRoute] = useState(window.location.hash);
   const [isMuted, setIsMuted] = useState(true);
   const audioRef = useRef(null);
+  const heroVideoRef = useRef(null);
 
   const handleToggleMute = () => {
     if (audioRef.current) {
@@ -76,16 +80,17 @@ function App() {
 
     // Initialize Lenis smooth scrolling
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.5,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
       gestureDirection: 'vertical',
       smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
+      smoothTouch: true,
+      syncTouch: true,
       infinite: false,
     });
+
+    window.lenis = lenis;
 
     let hasRefreshed = false;
     lenis.on('scroll', (e) => {
@@ -103,16 +108,17 @@ function App() {
       lenis.start();
     }
 
-    const updateLenis = (time) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
     };
 
-    gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0, 0);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove(updateLenis);
+      window.lenis = null;
+      gsap.ticker.remove(tick);
     };
   }, [route]);
 
@@ -128,19 +134,37 @@ function App() {
     return <BlogPage blogId={blogId} setRoute={setRoute} />;
   }
 
+  if (loading) {
+    return <Preloader loading={loading} setLoading={setLoading} />;
+  }
+
   return (
     <>
-      <Preloader loading={loading} setLoading={setLoading} />
       <Header navOpen={navOpen} setNavOpen={setNavOpen} />
       <NavOverlay navOpen={navOpen} setNavOpen={setNavOpen} />
 
-      <main>
-        <Hero />
+      <main style={{ position: 'relative' }}>
+        <div className="intro-hero-wrapper">
+          <ScrollRoad videoRef={heroVideoRef} />
+          <div className="horizontal-slides">
+            <div className="horizontal-slide-item">
+              <Intro />
+            </div>
+            <div className="horizontal-slide-item">
+              {/* Empty section for the 3 cyber cars to drive past smoothly without overlapping text */}
+            </div>
+            <div className="horizontal-slide-item">
+              <Hero videoRef={heroVideoRef} />
+            </div>
+          </div>
+        </div>
         <Statement />
         <Journey />
+        <CarShowcase />
         <Parts />
         <Specifications />
         <Reviews />
+        <PointillismPortrait />
         <BlogSection />
         <Contact />
       </main>

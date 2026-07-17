@@ -6,13 +6,14 @@ import videoFile from '../assets/scroll_video_clean.mp4';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero() {
-  const videoRef = useRef(null);
+export default function Hero({ videoRef }) {
+  const localVideoRef = useRef(null);
+  const activeVideoRef = videoRef || localVideoRef;
   const containerRef = useRef(null);
   // Sound handled globally in App.jsx
 
   useGSAP(() => {
-    const video = videoRef.current;
+    const video = activeVideoRef.current;
     if (!video) return;
 
     // Initial load animations for Hero elements
@@ -30,32 +31,37 @@ export default function Hero() {
         transformOrigin: "top center",
         duration: 1,
         ease: "power3.inOut"
-      }, "-=1.0")
-      .from(".scroll-indicator", {
-        opacity: 0,
-        duration: 1
-      }, "-=0.5");
+      }, "-=1.0");
 
     let targetTime = 0;
     let actualTime = 0;
     let duration = video.duration || 0;
     let rafId = null;
+    let lastSeekTime = 0;
 
     const updateVideo = () => {
-      // Smoothly interpolate actualTime towards targetTime
-      const ease = 0.06; // Fine-tuned for smooth catch-up with GSAP scrub
-      actualTime += (targetTime - actualTime) * ease;
+      const now = performance.now();
+      const timeSinceLastSeek = now - lastSeekTime;
 
-      const currentDuration = duration || video.duration || 0;
-      if (currentDuration) {
-        if (Math.abs(actualTime - targetTime) > 0.005) {
-          if (!video.seeking) {
+      // Smoothly interpolate actualTime towards targetTime from window
+      const target = window.heroVideoTargetTime !== undefined ? window.heroVideoTargetTime : targetTime;
+      const ease = 0.12;
+      actualTime += (target - actualTime) * ease;
+
+      // Robust check to update duration if it was NaN or 0 initially
+      if (!duration || isNaN(duration)) {
+        if (video.duration && !isNaN(video.duration)) {
+          duration = video.duration;
+          window.heroVideoDuration = duration;
+        }
+      }
+
+      if (timeSinceLastSeek > 33) {
+        const currentDuration = duration || video.duration || 0;
+        if (currentDuration && !isNaN(currentDuration) && !video.seeking) {
+          if (Math.abs(video.currentTime - actualTime) > 0.01) {
             video.currentTime = actualTime;
-          }
-        } else {
-          actualTime = targetTime;
-          if (!video.seeking) {
-            video.currentTime = targetTime;
+            lastSeekTime = now;
           }
         }
       }
@@ -63,57 +69,28 @@ export default function Hero() {
       rafId = requestAnimationFrame(updateVideo);
     };
 
-    const trigger = ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: "top top",
-      end: "+=4500", // Increased scroll distance to ensure video completes fully
-      pin: true,
-      pinSpacing: true,
-      scrub: 1.2, // GSAP-level smooth interpolation of progress
-      onUpdate: (self) => {
-        const currentDuration = duration || video.duration || 0;
-        if (currentDuration) {
-          targetTime = self.progress * currentDuration;
-
-          if (self.progress >= 0.98) {
-            targetTime = currentDuration;
-            actualTime = currentDuration;
-            video.currentTime = currentDuration;
-          }
-        }
-
-        // Make ALPHA text and scroll indicator disappear immediately when scroll starts
-        gsap.set(".hero-content", {
-          opacity: Math.max(0, 1 - self.progress * 40),
-          y: -self.progress * 120
-        });
-        gsap.set(".scroll-indicator", {
-          opacity: Math.max(0, 1 - self.progress * 40),
-          y: -self.progress * 50
-        });
-      }
-    });
-
     const handleMetadata = () => {
-      duration = video.duration;
-      ScrollTrigger.refresh();
+      if (video.duration && !isNaN(video.duration)) {
+        duration = video.duration;
+        window.heroVideoDuration = duration;
+      }
     };
 
+    video.addEventListener('loadedmetadata', handleMetadata);
+    video.addEventListener('durationchange', handleMetadata);
+
     if (video.readyState >= 1) {
-      duration = video.duration;
-      ScrollTrigger.refresh();
-    } else {
-      video.addEventListener('loadedmetadata', handleMetadata);
+      handleMetadata();
     }
 
     rafId = requestAnimationFrame(updateVideo);
 
     return () => {
       video.removeEventListener('loadedmetadata', handleMetadata);
+      video.removeEventListener('durationchange', handleMetadata);
       if (rafId) {
         cancelAnimationFrame(rafId);
       }
-      trigger.kill();
     };
   }, { scope: containerRef });
 
@@ -126,42 +103,24 @@ export default function Hero() {
     <section ref={containerRef} className="hero-section" id="home">
       {/* Abstract Tech Grid Background */}
       <div className="hero-bg-blur"></div>
+      <div className="grid-bg-dark"></div>
+
+      {/* Light Overlay to keep the screen white until cars exit */}
+      <div className="hero-white-overlay">
+        <div className="hero-layout" style={{ background: '#ffffff', pointerEvents: 'none' }}>
+        </div>
+      </div>
 
       <div className="hero-layout">
-
-        {/* Left Sidebar */}
-        <div className="hero-sidebar left-sidebar">
-          <div className="chat-box box-1" onClick={() => handleCardClick(1)}>
-            <div className="box-header">
-              <span className="box-num">01</span>
-              <span className="box-title">CUSTOM BILLET W16</span>
-            </div>
-            <div className="box-image-container">
-              <img src="/img/hero_engine.png" alt="Engine" className="box-img" />
-            </div>
-            <div className="box-stats">BILLET • 2500+ HP</div>
-          </div>
-          <div className="chat-box box-2" onClick={() => handleCardClick(2)}>
-            <div className="box-header">
-              <span className="box-num">02</span>
-              <span className="box-title">MOTEC ECU TELEMETRY</span>
-            </div>
-            <div className="box-image-container">
-              <img src="/img/hero_cruise.png" alt="Motec ECU" className="box-img" />
-            </div>
-            <div className="box-stats">M150 • E85 FLEX</div>
-          </div>
-        </div>
-
         {/* Center Column */}
-        <div className="center-column">
+        <div className="center-column" style={{ width: '100%' }}>
           <div className="mobile-hero-tagline">
             <p>MODIFIED BEYOND EXPECTATIONS</p>
           </div>
           <div className="hero-video-frame">
             <div className="vignette"></div>
             <video
-              ref={videoRef}
+              ref={activeVideoRef}
               id="hero-video"
               src={videoFile}
               muted
@@ -177,41 +136,6 @@ export default function Hero() {
             <p className="model-tagline reveal-text delay-1">MODIFIED BEYOND EXPECTATIONS</p>
           </div>
         </div>
-
-        {/* Right Sidebar */}
-        <div className="hero-sidebar right-sidebar">
-          <div className="chat-box box-3" onClick={() => handleCardClick(3)}>
-            <div className="box-header">
-              <span className="box-num">03</span>
-              <span className="box-title">RACE-SPEC BIG BRAKE KIT</span>
-            </div>
-            <div className="box-image-container">
-              <img src="/img/hero_brakes.png" alt="Race Brakes" className="box-img" />
-            </div>
-            <div className="box-stats">8-PISTON • 420MM</div>
-          </div>
-          <div className="chat-box box-4" onClick={() => handleCardClick(4)}>
-            <div className="box-header">
-              <span className="box-num">04</span>
-              <span className="box-title">TWIN 94MM TURBOS</span>
-            </div>
-            <div className="box-image-container">
-              <img src="/img/suspension.png" alt="Twin Turbos" className="box-img" />
-            </div>
-            <div className="box-stats">45 PSI • TITANIUM</div>
-          </div>
-          <div className="chat-box box-5" onClick={() => handleCardClick(5)}>
-            <div className="box-header">
-              <span className="box-num">05</span>
-              <span className="box-title">GT3 CARBON WING AERO</span>
-            </div>
-            <div className="box-image-container">
-              <img src="/img/comfort.png" alt="Aero Wing" className="box-img" />
-            </div>
-            <div className="box-stats">1200KG • DOWNFORCE</div>
-          </div>
-        </div>
-
       </div>
 
       <div className="scroll-indicator">

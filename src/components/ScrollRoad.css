@@ -1,0 +1,114 @@
+.scroll-road-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+  overflow: visible;
+}
+
+.scroll-road-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.glow-track {
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.glow-track.red {
+  stroke: #ff1a1a;
+  filter: drop-shadow(0 0 8px #ff1a1a);
+}
+
+.glow-track.blue {
+  stroke: #3385ff;
+  filter: drop-shadow(0 0 8px #3385ff);
+}
+
+.glow-track.yellow {
+  stroke: #ffd700;
+  filter: drop-shadow(0 0 8px #ffd700);
+}
+
+/* Subtle animation on the lane dashes to make them feel alive */
+.glow-track {
+  stroke-dasharray: 20 20;
+  animation: track-flow 30s linear infinite;
+}
+
+@keyframes track-flow {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.scroll-car {
+  transform-origin: center center;
+}
+
+.scroll-car-wheel {
+  animation: wheel-spin-fast 0.1s linear infinite;
+  animation-play-state: paused;
+}
+
+.is-moving .scroll-car-wheel {
+  animation-play-state: running;
+}
+
+@keyframes wheel-spin-fast {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(0.7); }
+  100% { transform: scaleY(1); }
+}
+
+@media (max-width: 992px) {
+  /* Previously hidden, but user explicitly wants the 3 small cars to appear on mobile */
+  .scroll-road-container {
+    display: block;
+    transform: scale(0.8) translateY(15vh); /* Scale up so cars look larger on mobile */
+    transform-origin: top center;
+  }
+}
+
+.intro-hero-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.horizontal-slides {
+  display: flex;
+  width: 300vw;
+  height: 100vh;
+  will-change: transform;
+}
+
+.horizontal-slide-item {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-white-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

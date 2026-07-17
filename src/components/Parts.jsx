@@ -7,10 +7,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(MotionPathPlugin, ScrollTrigger);
 
 export default function Parts() {
-  // Audio removed
+  const [isMobile, setIsMobile] = React.useState(window.innerWidth <= 992);
 
+  React.useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 992);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Wait for the DOM and SVG to fully render and calculate dimensions
   useGSAP(() => {
-    // Wait for the DOM and SVG to fully render and calculate dimensions
     setTimeout(() => {
       // 1. Scrub the car ALONG THE SVG PATH
       gsap.to('.mini-car-wrapper', {
@@ -18,7 +24,8 @@ export default function Parts() {
           path: "#roadPath",
           align: "#roadPath",
           alignOrigin: [0.5, 0.5],
-          autoRotate: true // Rotates automatically along the path
+          autoRotate: true,
+          end: 0.955
         },
         ease: "none",
         scrollTrigger: {
@@ -76,16 +83,22 @@ export default function Parts() {
     }, 100);
   });
 
+  const pathD = isMobile 
+    ? "M 500 0 C 500 600, 350 900, 350 1500 S 650 2100, 650 3000 S 350 3900, 350 4500 S 500 5400, 500 6000"
+    : "M 500 0 C 500 200, 350 300, 350 500 S 650 700, 650 1000 S 350 1300, 350 1500 S 500 1800, 500 2000";
+
+  const viewBox = isMobile ? "0 0 1000 6000" : "0 0 1000 2000";
+
   return (
     <>
       <section className="track-section" id="parts">
-        {/* Audio removed */}
+        <div className="grid-bg-dark"></div>
         <div className="section-label">PARTS</div>
         <div className="track-container">
-          <svg className="road-svg" viewBox="0 0 1000 2000" preserveAspectRatio="none">
-            <path className="road-border" d="M 500 0 C 500 200, 200 300, 200 500 S 800 700, 800 1000 S 200 1300, 200 1500 S 500 1800, 500 2000" fill="none" stroke="#333" strokeWidth="128" strokeLinecap="round" />
-            <path className="road-asphalt" d="M 500 0 C 500 200, 200 300, 200 500 S 800 700, 800 1000 S 200 1300, 200 1500 S 500 1800, 500 2000" fill="none" stroke="#1a1a1a" strokeWidth="120" strokeLinecap="round" />
-            <path id="roadPath" className="road-center" d="M 500 0 C 500 200, 200 300, 200 500 S 800 700, 800 1000 S 200 1300, 200 1500 S 500 1800, 500 2000" fill="none" stroke="#fff" strokeWidth="4" strokeDasharray="20, 40" />
+          <svg className="road-svg" viewBox={viewBox} preserveAspectRatio="xMidYMid slice">
+            <path className="road-border" d={pathD} fill="none" stroke="#333" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path className="road-asphalt" d={pathD} fill="none" stroke="#1a1a1a" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path id="roadPath" className="road-center" d={pathD} fill="none" stroke="#fff" strokeWidth="4" strokeDasharray="20, 40" vectorEffect="non-scaling-stroke" />
           </svg>
 
           <div className="mini-car-wrapper">

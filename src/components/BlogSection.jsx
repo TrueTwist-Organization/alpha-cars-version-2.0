@@ -34,22 +34,27 @@ const blogs = [
 
 export default function BlogSection() {
   useGSAP(() => {
-    // Fade up animation for cards
-    gsap.fromTo('.blog-card',
-      { y: 50, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1,
-        stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.blog-section',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
+    const cards = gsap.utils.toArray('.blog-card');
+    
+    // Create a timeline triggered when the cards container comes into view
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.blog-cards-container',
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
       }
-    );
+    });
+
+    // Set initial states
+    gsap.set(cards[0], { x: -150, opacity: 0 });
+    gsap.set(cards[1], { y: 100, scale: 0.9, opacity: 0 });
+    gsap.set(cards[2], { x: 150, rotation: 5, opacity: 0 });
+
+    // Animate them sequentially (one after another)
+    tl.to(cards[0], { x: 0, opacity: 1, duration: 1.0, ease: 'power3.out' })
+      .to(cards[1], { y: 0, scale: 1, opacity: 1, duration: 1.0, ease: 'power3.out' }, "-=0.5") // Starts 0.5s before previous finishes
+      .to(cards[2], { x: 0, rotation: 0, opacity: 1, duration: 1.0, ease: 'power3.out' }, "-=0.5");
+
   }, []);
 
   const handleBlogClick = () => {
@@ -81,7 +86,7 @@ export default function BlogSection() {
             <div style={{ width: '60px', height: '2px', backgroundColor: 'var(--accent-color)', margin: '0 auto' }} />
           </div>
 
-          <div style={{
+          <div className="blog-cards-container" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '40px'

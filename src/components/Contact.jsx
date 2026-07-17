@@ -3,7 +3,8 @@ import React from 'react';
 export default function Contact() {
   return (
     <>
-      <section className="contact-section">
+      <section id="contact" className="contact-section" style={{ position: 'relative' }}>
+        <div className="grid-bg-dark"></div>
         <div className="section-label" style={{ padding: '0 0 40px 0' }}>CONTACT</div>
         <div className="contact-container">
           <div className="contact-info slide-right-text">

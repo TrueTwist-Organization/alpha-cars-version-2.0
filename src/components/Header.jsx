@@ -10,8 +10,7 @@ export default function Header({ navOpen, setNavOpen }) {
   };
 
   const handleLogoClick = () => {
-    window.scrollTo(0, 0);
-    setTimeout(() => window.location.reload(), 10);
+    window.location.href = '/';
   };
 
   useEffect(() => {
@@ -51,7 +50,7 @@ export default function Header({ navOpen, setNavOpen }) {
         <h1>ALPHA</h1>
       </div>
       <div className="nav-right">
-        <a href="#parts" className="nav-btn-header">CONFIGURATOR</a>
+        <a href="#real-car" className="nav-btn-header">CONFIGURATOR</a>
       </div>
     </header>
   );

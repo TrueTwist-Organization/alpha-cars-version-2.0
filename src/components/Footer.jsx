@@ -6,10 +6,10 @@ export default function Footer() {
       <div className="footer-logo">ALPHA</div>
       
       <div className="footer-links">
-        <a href="#home" onClick={(e) => { e.preventDefault(); document.getElementById('home').scrollIntoView({ behavior: 'smooth' }); }}>HOME</a>
-        <a href="#about" onClick={(e) => { e.preventDefault(); document.getElementById('about').scrollIntoView({ behavior: 'smooth' }); }}>ABOUT US</a>
-        <a href="#specifications" onClick={(e) => { e.preventDefault(); document.getElementById('specifications').scrollIntoView({ behavior: 'smooth' }); }}>MODELS</a>
-        <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }}>CONTACT</a>
+        <a href="#home" onClick={(e) => { e.preventDefault(); if (window.lenis) window.lenis.scrollTo('#home'); else document.getElementById('home').scrollIntoView({ behavior: 'smooth' }); }}>HOME</a>
+        <a href="#about" onClick={(e) => { e.preventDefault(); if (window.lenis) window.lenis.scrollTo('#about'); else document.getElementById('about').scrollIntoView({ behavior: 'smooth' }); }}>ABOUT US</a>
+        <a href="#specifications" onClick={(e) => { e.preventDefault(); if (window.lenis) window.lenis.scrollTo('#specifications'); else document.getElementById('specifications').scrollIntoView({ behavior: 'smooth' }); }}>MODELS</a>
+        <a href="#contact" onClick={(e) => { e.preventDefault(); if (window.lenis) window.lenis.scrollTo('#contact'); else document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }}>CONTACT</a>
       </div>
 
       <div className="footer-links" style={{ marginBottom: '40px', gap: '30px' }}>
